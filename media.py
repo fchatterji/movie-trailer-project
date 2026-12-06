@@ -1,8 +1,5 @@
-import webbrowser
-
-
 class Movie:
-    """Contains attributes of movies and method to show the trailer
+    """A movie shown on the trailer page.
 
     Attributes:
         title: string of the movie title.
@@ -17,7 +14,3 @@ class Movie:
         self.storyline = movie_storyline
         self.poster_image_url = poster_image
         self.trailer_youtube_url = trailer_youtube
-
-    def show_trailer(self):
-        """Opens the movie trailer"""
-        webbrowser.open(self.trailer_youtube_url)

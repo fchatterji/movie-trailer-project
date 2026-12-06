@@ -1,5 +1,13 @@
-import media
+"""Build the Fresh Tomatoes movie trailer page from the movies listed below."""
+
+import argparse
+import sys
+from pathlib import Path
+
 import fresh_tomatoes
+import media
+
+DEFAULT_OUTPUT = Path(__file__).resolve().parent / "fresh_tomatoes.html"
 
 # Instantiate the movies
 toy_story = media.Movie(
@@ -38,5 +46,32 @@ three_idiots = media.Movie(
 # Create a list of all movies (movies have to be manually added to this list)
 movies = [toy_story, million_dollar_baby, lagaan, three_idiots]
 
-# Generate and open the fresh_tomatoes.html file
-fresh_tomatoes.open_movies_page(movies)
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+        help=f"where to write the page (default: {DEFAULT_OUTPUT.name} next to this script)",
+    )
+    parser.add_argument(
+        "--open", action="store_true", help="open the page in the default web browser"
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        path = fresh_tomatoes.write_movies_page(movies, args.output)
+    except OSError as error:
+        print(f"Could not write {args.output}: {error}", file=sys.stderr)
+        return 1
+    print(f"Wrote {path}")
+
+    if args.open:
+        fresh_tomatoes.open_in_browser(path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

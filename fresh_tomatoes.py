@@ -1,7 +1,6 @@
-import webbrowser
-import os
 import re
-
+import webbrowser
+from pathlib import Path
 
 # Styles and scripting for the page
 main_page_head = """
@@ -153,17 +152,20 @@ def create_movie_tiles_content(movies):
     return content
 
 
-def open_movies_page(movies):
-    # Create or overwrite the output file
-    output_file = open("fresh_tomatoes.html", "w")
-
-    # Replace the movie tiles placeholder generated content
+def render_movies_page(movies):
+    """Return the full HTML page for the given movies."""
     rendered_content = main_page_content.format(movie_tiles=create_movie_tiles_content(movies))
+    return main_page_head + rendered_content
 
-    # Output the file
-    output_file.write(main_page_head + rendered_content)
-    output_file.close()
 
-    # open the output file in the browser (in a new tab, if possible)
-    url = os.path.abspath(output_file.name)
-    webbrowser.open("file://" + url, new=2)
+def write_movies_page(movies, output_path):
+    """Write the page to output_path (creating parent folders) and return its absolute path."""
+    path = Path(output_path).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_movies_page(movies), encoding="utf-8")
+    return path
+
+
+def open_in_browser(path):
+    """Open a local HTML file in the default web browser (in a new tab, if possible)."""
+    webbrowser.open(Path(path).resolve().as_uri(), new=2)
