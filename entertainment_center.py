@@ -15,7 +15,7 @@ toy_story = media.Movie(
     "A cowboy doll is profoundly threatened and jealous when a new spaceman"
     " figure supplants him as top toy in a boy's room.",
     "https://upload.wikimedia.org/wikipedia/en/1/13/Toy_Story.jpg",
-    "https://www.youtube.com/watch?v=KYz2wyBy3kc",
+    "https://www.youtube.com/watch?v=CxwTLktovTU",
 )
 
 million_dollar_baby = media.Movie(
