@@ -34,4 +34,4 @@ YouTube trailers in a Bootstrap 3 modal. Python 3.12+, standard library only; uv
 - Keep the page's look (Bootstrap 3 layout, tiles, modal) unchanged.
 - Don't commit the generated `fresh_tomatoes.html`.
 - Keep it standard library only at runtime.
-- Public repo. Commit on the default branch (`master`) and push.
+- Public repo. Commit on the default branch (`main`) and push.

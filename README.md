@@ -52,10 +52,10 @@ uv run ruff check; uv run ruff format --check  # lint and format
 Tests cover YouTube ID parsing, tile content and HTML escaping, the full page, writing the
 file, and that a browser only opens with `--open` (tests never open one). CI
 (`.github/workflows/ci.yml`) runs sync, ruff check, ruff format --check and pytest on push
-and pull requests to `master`.
+and pull requests to `main`.
 
 ## Notes
-- The default branch is `master`.
+- The default branch is `main`.
 - `fresh_tomatoes.html` is generated and gitignored; it used to be committed.
 - What changed in the 2026 revival: the code already ran on Python 3, but it always opened a
   browser and wrote the page to the current directory with a malformed `file://` URL on
