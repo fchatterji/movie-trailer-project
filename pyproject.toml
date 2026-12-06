@@ -19,6 +19,9 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+"fresh_tomatoes.py" = ["E501"]  # long lines are inside the HTML templates
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

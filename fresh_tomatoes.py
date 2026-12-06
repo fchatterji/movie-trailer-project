@@ -1,3 +1,4 @@
+import html
 import re
 import webbrowser
 from pathlib import Path
@@ -12,7 +13,7 @@ main_page_head = """
     <!-- Bootstrap 3 -->
     <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap-theme.min.css">
-    <script src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.10.1.min.js"></script>
     <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
     <style type="text/css" media="screen">
         body {
@@ -69,7 +70,7 @@ main_page_head = """
         // Start playing the video whenever the trailer modal is opened
         $(document).on('click', '.movie-tile', function (event) {
             var trailerYouTubeId = $(this).attr('data-trailer-youtube-id')
-            var sourceUrl = 'http://www.youtube.com/embed/' + trailerYouTubeId + '?autoplay=1&html5=1';
+            var sourceUrl = 'https://www.youtube.com/embed/' + trailerYouTubeId + '?autoplay=1&html5=1';
             $("#trailer-video-container").empty().append($("<iframe></iframe>", {
               'id': 'trailer-video',
               'type': 'text-html',
@@ -124,30 +125,28 @@ main_page_content = """
 # A single movie entry html template
 movie_tile_content = """
 <div class="col-md-6 col-lg-4 movie-tile text-center" data-trailer-youtube-id="{trailer_youtube_id}" data-toggle="modal" data-target="#trailer">
-    <img src="{poster_image_url}" width="220" height="342">
+    <img src="{poster_image_url}" alt="{movie_title}" width="220" height="342">
     <h2>{movie_title}</h2>
     <p class="movie-storyline">{movie_storyline}</p>
 </div>
 """
 
 
+def extract_youtube_id(url):
+    """Return the video ID of a youtube.com/watch?v=... or youtu.be/... URL, or None."""
+    match = re.search(r"(?<=v=)[^&#]+", url) or re.search(r"(?<=be/)[^&#]+", url)
+    return match.group(0) if match else None
+
+
 def create_movie_tiles_content(movies):
-    # The HTML content for this section of the page
+    """Return the HTML tiles for the movies, with their text HTML-escaped."""
     content = ""
     for movie in movies:
-        # Extract the youtube ID from the url
-        youtube_id_match = re.search(r"(?<=v=)[^&#]+", movie.trailer_youtube_url)
-        youtube_id_match = youtube_id_match or re.search(
-            r"(?<=be/)[^&#]+", movie.trailer_youtube_url
-        )
-        trailer_youtube_id = youtube_id_match.group(0) if youtube_id_match else None
-
-        # Append the tile for the movie with its content filled in
         content += movie_tile_content.format(
-            movie_title=movie.title,
-            movie_storyline=movie.storyline,
-            poster_image_url=movie.poster_image_url,
-            trailer_youtube_id=trailer_youtube_id,
+            movie_title=html.escape(movie.title),
+            movie_storyline=html.escape(movie.storyline),
+            poster_image_url=html.escape(movie.poster_image_url),
+            trailer_youtube_id=html.escape(extract_youtube_id(movie.trailer_youtube_url) or ""),
         )
     return content
 
