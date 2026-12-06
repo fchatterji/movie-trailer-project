@@ -1,7 +1,7 @@
 import webbrowser
 
 
-class Movie():
+class Movie:
     """Contains attributes of movies and method to show the trailer
 
     Attributes:
@@ -11,8 +11,7 @@ class Movie():
         trailer_youtube_url: string of the url of the trailer on youtube.
     """
 
-    def __init__(self, movie_title, movie_storyline, poster_image,
-                 trailer_youtube):
+    def __init__(self, movie_title, movie_storyline, poster_image, trailer_youtube):
         """Inits Movie and sets all attributes"""
         self.title = movie_title
         self.storyline = movie_storyline
